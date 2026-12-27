@@ -1,0 +1,26 @@
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx_proxy
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+      # Administration restricted to the host machine
+      - "127.0.0.1:81:81"
+
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+
+    networks:
+      - webnet
+
+volumes:
+  npm_data:
+  npm_letsencrypt:
+
+networks:
+  webnet:
+    external: true

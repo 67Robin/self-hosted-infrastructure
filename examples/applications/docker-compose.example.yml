@@ -1,0 +1,33 @@
+services:
+  app:
+    # Replace with your application image
+    image: your-dockerhub-username/your-app:latest
+    container_name: example-app
+    restart: unless-stopped
+
+    env_file:
+      - ../environment/.env
+
+    # Internal application port
+    expose:
+      - "3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+
+    networks:
+      - webnet
+
+    # Optional health check.
+    # Ensure your application image includes curl.
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+networks:
+  webnet:
+    external: true
