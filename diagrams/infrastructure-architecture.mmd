@@ -1,0 +1,42 @@
+flowchart TB
+    CLIENT["LAN Clients<br/>Browser / Devices"]
+
+    DNS["Technitium DNS<br/>Native macOS Service"]
+
+    HOST["MacBook Air M1<br/>Docker Host"]
+
+    NPM["Nginx Proxy Manager<br/>Ports 80 / 443"]
+
+    NETWORK["Docker Network<br/>webnet"]
+
+    APP1["Application A"]
+    APP2["Application B"]
+    APP3["Application C"]
+
+    DB1[("Optional Database A")]
+    DB2[("Optional Database B")]
+
+    CLIENT -. "1. DNS Query" .-> DNS
+    DNS -. "2. Resolve hostname to LAN IP" .-> CLIENT
+
+    CLIENT -->|"3. HTTP / HTTPS"| HOST
+    HOST --> NPM
+
+    NPM --> NETWORK
+
+    NETWORK --> APP1
+    NETWORK --> APP2
+    NETWORK --> APP3
+
+    APP1 -.-> DB1
+    APP2 -.-> DB2
+
+    classDef client fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef infrastructure fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef application fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef database fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class CLIENT client
+    class DNS,HOST,NPM,NETWORK infrastructure
+    class APP1,APP2,APP3 application
+    class DB1,DB2 database
