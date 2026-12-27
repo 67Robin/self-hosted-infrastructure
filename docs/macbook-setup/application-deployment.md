@@ -2,8 +2,6 @@
 
 This guide documents how applications were deployed behind Nginx Proxy Manager using Docker Compose and a shared external Docker network.
 
-> **Reference configuration:** The applications documented here were previously deployed and tested in the self-hosted environment. The original infrastructure has since been cleared. Container names, ports, and configurations below are historical reference values and should be verified before reuse.
-
 ## 1. Deployment Architecture
 
 Each application runs as an independent Docker Compose project.
