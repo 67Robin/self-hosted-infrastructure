@@ -1,0 +1,36 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.key
+*-key.pem
+rootCA-key.pem
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker persistent data
+npm/data/
+npm/letsencrypt/
+
+# Technitium persistent data
+technitium/config/
+technitium/data/
+
+# macOS
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
