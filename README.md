@@ -1,8 +1,10 @@
-# Self-Hosted Docker Infrastructure
+# Self-Hosted Infrastructure
 
-A practical self-hosted infrastructure project built using Docker, Technitium DNS and Nginx Proxy Manager.
+An ongoing self-hosted infrastructure project focused on building, managing, and documenting a centralized environment for containerized applications.
 
-This repository documents my real-world infrastructure running on a MacBook Air M1, along with reusable installation guides for developers who want to build a similar environment on macOS or Linux.
+Built around Docker, Technitium DNS, and Nginx Proxy Manager, the project explores container networking, internal DNS resolution, reverse proxy management, application deployment, and secure infrastructure practices.
+
+The repository includes practical deployment documentation, reusable configuration examples, and installation guides for macOS and Linux.
 
 ## Overview
 
