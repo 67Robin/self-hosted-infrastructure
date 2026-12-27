@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph HOST["Docker Host"]
+        subgraph NPM_PROJECT["Nginx Proxy Manager Compose Project"]
+            NPM["Nginx Proxy Manager"]
+        end
+
+        subgraph WEBNET["External Docker Network: webnet"]
+            APP1["Application A<br/>Port 3000"]
+            APP2["Application B<br/>Port 8080"]
+            APP3["Application C<br/>Port 5000"]
+
+            DB1[("Optional Database A")]
+            DB2[("Optional Database B")]
+        end
+
+        subgraph APP_PROJECTS["Separate Application Compose Projects"]
+            PROJECT1["Application A Project"]
+            PROJECT2["Application B Project"]
+            PROJECT3["Application C Project"]
+        end
+    end
+
+    NPM -->|"Reverse proxy"| APP1
+    NPM -->|"Reverse proxy"| APP2
+    NPM -->|"Reverse proxy"| APP3
+
+    APP1 -. "Database connection" .-> DB1
+    APP2 -. "Database connection" .-> DB2
+
+    PROJECT1 -. "Connects to webnet" .-> APP1
+    PROJECT2 -. "Connects to webnet" .-> APP2
+    PROJECT3 -. "Connects to webnet" .-> APP3
+
+    classDef proxy fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef db fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef project fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class NPM proxy
+    class APP1,APP2,APP3 app
+    class DB1,DB2 db
+    class PROJECT1,PROJECT2,PROJECT3 project

@@ -157,6 +157,15 @@ Step-by-step instructions for building a similar self-hosted infrastructure envi
 - [SSL and HTTPS](docs/reusable-guide/ssl-https.md)
 - [Troubleshooting](docs/reusable-guide/troubleshooting.md)
 
+### 3. Architecture Diagrams
+
+Visual documentation of the infrastructure architecture, Docker networking, and application request flow.
+
+- [Architecture Diagrams Overview](docs/architecture-diagrams.md)
+- [Infrastructure Architecture](diagrams/infrastructure-architecture.mmd)
+- [Docker Network Architecture](diagrams/docker-network-architecture.mmd)
+- [Application Request Flow](diagrams/request-flow.mmd)
+
 ## Quick Start
 
 The following steps prepare the basic Nginx Proxy Manager environment using the provided Docker Compose configuration.

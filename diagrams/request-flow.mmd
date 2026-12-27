@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+
+    participant Client as LAN Client / Browser
+    participant DNS as Technitium DNS
+    participant NPM as Nginx Proxy Manager
+    participant App as Application Container
+    participant DB as Optional Database
+
+    Client->>DNS: DNS query: myapp.home.arpa
+    DNS-->>Client: Returns NPM host LAN IP
+
+    Note over Client,NPM: DNS resolution completed
+
+    Client->>NPM: HTTP / HTTPS request to myapp.home.arpa
+    NPM->>NPM: Match configured Proxy Host
+    NPM->>App: Forward request to my-app:3000
+
+    opt Application requires database
+        App->>DB: Database query
+        DB-->>App: Database response
+    end
+
+    App-->>NPM: HTTP response
+    NPM-->>Client: Return response
