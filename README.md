@@ -1,6 +1,6 @@
 # Self-Hosted Infrastructure
 
-An ongoing self-hosted infrastructure project focused on building, managing, and documenting a centralized environment for containerized applications.
+A self-hosted infrastructure project focused on building, managing, and documenting a centralized environment for containerized applications.
 
 Built around Docker, Technitium DNS, and Nginx Proxy Manager, the project explores container networking, internal DNS resolution, reverse proxy management, application deployment, and secure infrastructure practices.
 
